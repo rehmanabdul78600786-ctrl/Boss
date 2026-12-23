@@ -26,4 +26,6 @@ SOFTWARE.
 Car model "Car Concept", "Chronograph Watch", "Glam Velvet Sofa" and plant materials by Eric Chadwick, CC BY 4.0, simplified and repainted.
 Shoe "Materials Variants Shoe" by Shopify, CC BY 4.0, repainted.
 "Antique Camera" by Maximillan Kamps, CC0. Plant and flowers by Rico Cilliers, CC0.
+"Iridescent Dish with Olives" and "Chair Damask Purplegold" by Eric Chadwick for Wayfair, "Commercial Refrigerator" by Eric Chadwick and Sean Thomas, "Pot of Coals" and "Sunglasses" by Eric Chadwick, Darmstadt Graphics Group, all CC BY 4.0, simplified.
+"Avocado" and "Barramundi Fish" by Microsoft, "Teacup" from Poly Haven, CC0.
 Source: https://github.com/KhronosGroup/glTF-Sample-Assets, licence https://creativecommons.org/licenses/by/4.0/
