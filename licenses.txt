@@ -21,3 +21,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+Car model "Car Concept", "Chronograph Watch", "Glam Velvet Sofa" and plant materials by Eric Chadwick, CC BY 4.0, simplified and repainted.
+Shoe "Materials Variants Shoe" by Shopify, CC BY 4.0, repainted.
+"Antique Camera" by Maximillan Kamps, CC0. Plant and flowers by Rico Cilliers, CC0.
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets, licence https://creativecommons.org/licenses/by/4.0/
