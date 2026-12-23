@@ -38,7 +38,7 @@ void main(){vec2 u=(p.xy-box.xy)/box.zw;float n=fract(sin(floor(p.x*2.6)*12.98)*
 vec2 ua=u+vec2(0.,k*1.25*step(.001,m)),ub=u-vec2(0.,(1.-k)*1.25);
 vec3 c=mix(a,b,k),i=mix(ia,ib,k);float g=max(w(wa,ua)*step(k,.999),w(wb,ub)*step(.001,k));
 float d=length((p.xy-hot.xy)*vec2(.8,1.));float l=.86+.5*exp(-d*d*.028*hot.z);l*=1.-.10*rib*smoothstep(.4,.5,abs(fract(p.x*1.15)-.5));l*=mix(.55,1.,smoothstep(-.2,2.4,p.y));
-gl_FragColor=vec4(mix(c*l,i*(.72+.28*l),g),1.);
+gl_FragColor=vec4(mix(c*l,i*(.6+.4*l),g),1.);
 #include <encodings_fragment>
 }`});
 const floorMat=()=>new T.ShaderMaterial({uniforms:FU,vertexShader:'varying vec3 p;varying vec4 c;void main(){vec4 q=modelMatrix*vec4(position,1.);p=q.xyz;c=projectionMatrix*viewMatrix*q;gl_Position=c;}',
@@ -49,12 +49,13 @@ vec3 f=mix(a,b,m)*lift;float e=smoothstep(9.,-5.,p.z);float q=length((p.xz-sh.xy
 gl_FragColor=vec4(mix(f,k,gloss*(.42+.34*e)),1.);
 #include <encodings_fragment>
 }`});
+const tone=(a,b)=>{const h=s=>[1,3,5].map(i=>parseInt((s.length===4?'#'+[...s.slice(1)].map(c=>c+c).join(''):s).slice(i,i+2),16)),x=h(a),y=h(b),k=b==='#101014'?.24:.3;return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('')};
 const cfg=n=>typeof n==='function'?n():n;
 X.word=(s,col,ink,inst)=>{ /* change wall: word, colour, ink */
  if(!cur)return;const A={s,col,ink:ink||'#fff'};if(cur.wall&&cur.wall.s===s&&cur.wall.col===col&&cur.wall.ink===A.ink)return;const first=!cur.wall;cur.wall=A;dispatchEvent(new CustomEvent('wall',{detail:A.ink==='#101014'?'#101014':'#fff'}));const t=(cur.tx[s]=cur.tx[s]||wordTex(s));
  host?.closest('.hero')?.style.setProperty('--c',col);document.documentElement.style.setProperty('--pc',col);
- if(first||inst||still){U.wa.value=U.wb.value=t;U.a.value.set(col);U.b.value.set(col);U.ia.value.set(A.ink);U.ib.value.set(A.ink);U.m.value=0;FU.a.value.set(col);FU.b.value.set(col);FU.m.value=0}
- else{if(cur.tw&&cur.tw.isActive()){cur.tw.progress(1)}U.wa.value=U.wb.value;U.a.value.copy(U.b.value);U.ia.value.copy(U.ib.value);U.wb.value=t;U.b.value.set(col);U.ib.value.set(A.ink);U.m.value=0;FU.a.value.copy(FU.b.value);FU.b.value.set(col);
+ if(first||inst||still){U.wa.value=U.wb.value=t;U.a.value.set(col);U.b.value.set(col);U.ia.value.set(tone(col,A.ink));U.ib.value.set(tone(col,A.ink));U.m.value=0;FU.a.value.set(col);FU.b.value.set(col);FU.m.value=0}
+ else{if(cur.tw&&cur.tw.isActive()){cur.tw.progress(1)}U.wa.value=U.wb.value;U.a.value.copy(U.b.value);U.ia.value.copy(U.ib.value);U.wb.value=t;U.b.value.set(col);U.ib.value.set(tone(col,A.ink));U.m.value=0;FU.a.value.copy(FU.b.value);FU.b.value.set(col);
   cur.tw=G.to(U.m,{value:1,duration:.85,ease:'power2.inOut',onUpdate(){FU.m.value=U.m.value}})}
  fill.color.set(col).lerp(C('#fff'),.45)};
 const size=()=>{if(!host)return;W=host.clientWidth||1;H=host.clientHeight||1;tall=W/H<.95;X.tall=tall;R.setPixelRatio(Math.min(devicePixelRatio||1,W<860?1.6:1.75));R.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();

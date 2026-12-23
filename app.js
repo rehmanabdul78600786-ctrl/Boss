@@ -26,7 +26,7 @@ let ac;on(window,'ding',()=>{try{ac=ac||new(window.AudioContext||webkitAudioCont
 const el=$('hc');const d=chips(el,H.map(h=>h[0]),i=>i===k,i=>{const h=document.querySelector('[data-page=home] .hero');if(h)scrollTo({top:h.offsetTop+(h.offsetHeight-innerHeight)*i/(H.length-1),behavior:still?'auto':'smooth'})});
 on(window,'home',e=>{k=e.detail;d?.();const b=el?.children[k],q=el?.parentElement;if(b&&q.scrollWidth>q.clientWidth)q.scrollTo({left:b.offsetLeft-20,behavior:'smooth'});const n=$('hn');if(n){n.querySelector('h2').textContent=H[k][0];n.querySelector('p').textContent=H[k][1];const a=n.querySelector('a');a.dataset.s=H[k][2];a.href=PAGES.find(p=>p.s===H[k][2]).u;}})}
 /* ---- services ---- */
-on(window,'svc',e=>{document.querySelectorAll('#svl li').forEach((l,i)=>l.style.background=i===e.detail?'#ffd400':'')});document.querySelectorAll('#svl li').forEach((l,i)=>on(l,'pointerenter',()=>act('pick',i)));
+on(window,'svc',e=>{document.querySelectorAll('#svl li').forEach((l,i)=>l.style.background=i===e.detail?'#e6c067':'')});document.querySelectorAll('#svl li').forEach((l,i)=>on(l,'pointerenter',()=>act('pick',i)));
 on(window,'svc',e=>{const l=document.querySelectorAll('#svl li')[e.detail];if(l&&$('svn'))$('svn').textContent=l.querySelector('h3').textContent+': '+l.querySelector('p').textContent.split('. ')[0].replace(/\.$/,'')+'.'});
 /* ---- websites ---- */
 {let k=0;chips($('wc'),['Studio','Restaurant','Clothing','Garden'],i=>i===k,i=>{k=i;act('show',i)})}
@@ -65,7 +65,7 @@ for(const e of['ic','ic2'])if($(e))chips($(e),IT.map(i=>i[0]),i=>bk.has(i),i=>{b
 const tot=()=>{const n=$('it');if(!n)return;const L=[...bk].map(i=>IT[i]),u=L.filter(i=>i[2]==='$').reduce((a,i)=>a+i[3],0),r=L.filter(i=>i[2]==='R').reduce((a,i)=>a+i[3],0),v=[];if(u)v.push('$'+u);if(r)v.push('Rs. '+r.toLocaleString('en-US'));if(L.some(i=>i[2]==='q'))v.push('quote');n.textContent=v.join(' + ')||'0';const a=$('ia');if(a)a.dataset.need=L.map(i=>i[0]).join(', ')||'New project';document.querySelectorAll('#ic .chip,#ic2 .chip').forEach(b=>b.setAttribute('aria-pressed',bk.has(+b.dataset.i)))};tot();
 /* ---- contact ---- */
 const N=['New website','SEO','WhatsApp bot','AI assistant','Template','Whop product','Short reels'],WN=['This week','This month','Just exploring'],ct={name:'',need:'New website',when:'This month',more:''};
-const msg=()=>{const m=`Hi Abdur Rehman${ct.name?', I am '+ct.name:''}. I need: ${ct.need}. ${ct.when==='Just exploring'?'I am just exploring for now.':'I would like to start '+ct.when.toLowerCase()+'.'}${ct.more?' '+ct.more.trim():''} What would it cost, and how do we begin?`;if($('cm')){$('cm').textContent=m;$('cw').href='https://wa.me/923464403810?text='+encodeURIComponent(m)}};
+const msg=()=>{const m=`Hi Abdul Rehman${ct.name?', I am '+ct.name:''}. I need: ${ct.need}. ${ct.when==='Just exploring'?'I am just exploring for now.':'I would like to start '+ct.when.toLowerCase()+'.'}${ct.more?' '+ct.more.trim():''} What would it cost, and how do we begin?`;if($('cm')){$('cm').textContent=m;$('cw').href='https://wa.me/923464403810?text='+encodeURIComponent(m)}};
 const pass=()=>{const n=store.get('need');if(n){ct.need=n;store.set('need','');if(!N.includes(n))N.push(n);cd1?.()}act('set',{name:ct.name.trim()||'Your name',need:ct.need.length>16?ct.need.slice(0,15)+'…':ct.need,when:ct.when});msg()};
 const cd1=chips($('cn'),N,i=>N[i]===ct.need,i=>{ct.need=N[i];pass()}),cd2=chips($('cd'),WN,i=>WN[i]===ct.when,i=>{ct.when=WN[i];pass()});
 for(const [i,j] of[['c1','c2'],['c2','c1']])on($(i),'input',e=>{ct.name=e.target.value;if($(j))$(j).value=ct.name;pass()});on($('c3'),'input',e=>{ct.more=e.target.value;msg()});msg();
@@ -73,6 +73,6 @@ for(const [i,j] of[['c1','c2'],['c2','c1']])on($(i),'input',e=>{ct.name=e.target
 {const w=!SPA&&store.get('wipe');if(w){try{const p=JSON.parse(w);wipe.style.setProperty('--wc',p.c);wipe.style.setProperty('--wi',p.i);wipe.firstElementChild.textContent=p.w}catch(e){}store.set('wipe','')}
 const hot=window.claude?.hot,F=['st','sd','ma','mb2','c1','c2','c3','cq'],back=d=>{if(d?.f)for(const [i,v] of d.f)if($(i)&&$(i).value!==v){$(i).value=v;$(i).dispatchEvent(new Event('input',{bubbles:true}))}};
 const start=()=>show(SPA?(location.hash.slice(1)||'home'):mains[0].dataset.page);
-Promise.race([document.fonts?Promise.all([document.fonts.load('650 40px Onest'),document.fonts.load('900 60px Anybody')]):0,new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{start();hot?.snapshot?.(()=>({f:F.filter(i=>$(i)).map(i=>[i,$(i).value])}));hot?.ready?hot.ready(back):back(hot?.data)});
+Promise.race([document.fonts?Promise.all([document.fonts.load('650 40px Onest')]):0,new Promise(r=>setTimeout(r,1500))]).catch(()=>{}).then(()=>{start();hot?.snapshot?.(()=>({f:F.filter(i=>$(i)).map(i=>[i,$(i).value])}));hot?.ready?hot.ready(back):back(hot?.data)});
 if(S.ok)addEventListener('load',()=>S.redraw&&setTimeout(()=>S.redraw(),200))}
 }
