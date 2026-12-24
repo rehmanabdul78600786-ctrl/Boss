@@ -1,12 +1,13 @@
-# BOSS website
+# Abdul Rehman website
 
-fourteen static pages with a Three.js and GSAP scene on each one. No build step: Vercel serves this folder as it is.
+Fifteen static pages with a Three.js and GSAP scene on each one, plus one small server function.
 
-- `index.html` and twelve more pages: content
-- `engine.js`: renderer, wall, floor, scroll
-- `models.js`: 3D objects
-- `scenes.js`: one scene per page
-- `app.js`: navigation and page tools
-- `data.js`: templates and project list
+- `*.html`: content
+- `engine.js`, `models.js`, `scenes.js`: renderer, 3D objects, one scene per page
+- `app.js`: navigation, scrolling and page tools
+- `tools.js` and `api/tools.js`: the Tools page and the server that calls public services
+- `deploy.sh`: runs inside the Vercel build
+
+Optional settings in Vercel, never in this repository: `YOUTUBE_API_KEY` (search by words), `GROQ_API_KEY` or `GEMINI_API_KEY` (assistant).
 
 3D characters: Microsoft Rocketbox (MIT), see licenses.txt
