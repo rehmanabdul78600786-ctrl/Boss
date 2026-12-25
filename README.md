@@ -11,3 +11,7 @@ Fifteen static pages with a Three.js and GSAP scene on each one, plus one small 
 Optional settings in Vercel, never in this repository: `YOUTUBE_API_KEY` (search by words), `GROQ_API_KEY` or `GEMINI_API_KEY` (assistant).
 
 3D characters: Microsoft Rocketbox (MIT), see licenses.txt
+
+## Before any deploy
+
+Always deploy the newest commit of the branch `boss-website-13` with `deploy.sh`. An older commit brings the old site back. The Whop pixel is already part of the pages, so it must not be added again.
