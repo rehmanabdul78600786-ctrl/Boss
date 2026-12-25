@@ -1,3 +1,7 @@
 # Abdul Rehman Tools
 
-Twelve free tools on one 3D machine, linked with the main website. Always deploy the newest commit of the branch `abdul-tools` with `deploy.sh`. The Whop pixel is already in the pages.
+24 free tools. Live: https://abdul-rehman-tools.vercel.app
+
+This branch holds the finished files. Always deploy the newest commit.
+
+Adverts are off. To turn them on, the site needs its own domain, a hosting plan that allows adverts, an approved AdSense account, the publisher number (ca-pub-...) and two advert unit numbers. The build then adds the code, the two places, ads.txt and the privacy text.
