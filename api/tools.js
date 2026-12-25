@@ -21,8 +21,12 @@ const T = {
     return { id, title: d.title, by: d.author_name, link: d.author_url, img: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, more };
   },
   async video(q) {
-    if (/tiktok\.com/i.test(q)) {
-      const u = (q.match(/https?:\/\/[^\s]*tiktok\.com\/[^\s]+/i) || ['https://' + q.replace(/^https?:\/\//, '')])[0];
+    if (/tiktok\.com\//i.test(q)) {
+      let u; try { u = new URL((q.match(/https?:\/\/\S+/i) || ['https://' + q.trim()])[0]); } catch { throw bad('That TikTok link is not complete.'); }
+      const tt = h => /^(www\.|m\.|vm\.|vt\.)?tiktok\.com$/i.test(h); if (!tt(u.hostname) || u.port || u.username) throw bad('That is not a TikTok link.');
+      // Share links from the phone app are short: follow them, on tiktok.com only.
+      for (let i = 0; i < 3 && !/\/(video|photo)\/\d+/.test(u.pathname); i++) { const r = await fetch('https://' + u.hostname + u.pathname, { redirect: 'manual', headers: UA, signal: AbortSignal.timeout(8000) }), l = r.headers.get('location'); if (!l) break; const n = new URL(l, u); if (!tt(n.hostname)) break; u = n; }
+      u = 'https://www.tiktok.com' + u.pathname;
       let d; try { d = await json(`https://www.tiktok.com/oembed?url=${enc(u)}`); } catch { throw bad('TikTok did not open that link. Use the full video link, with /video/ in it.'); }
       const id = d.embed_product_id || (String(d.html).match(/data-video-id="(\d+)"/) || [])[1]; if (!/^\d{8,24}$/.test(id || '')) throw bad('That TikTok link is not a video.');
       return { site: 'TikTok', id, title: d.title || 'TikTok video', by: d.author_name || '', img: d.thumbnail_url || '', src: `https://www.tiktok.com/player/v1/${id}?autoplay=1`, link: `https://www.tiktok.com/@${d.author_unique_id || 'user'}/video/${id}`, tall: true };
@@ -32,17 +36,6 @@ const T = {
     const id = vid(q); if (!id) throw bad('Paste a YouTube, TikTok or Instagram video link.');
     let d; try { d = await json(`https://www.youtube.com/oembed?format=json&url=${enc('https://www.youtube.com/watch?v=' + id)}`); } catch { throw bad('YouTube did not open that link. The video may be private or removed.'); }
     return { site: 'YouTube', id, title: d.title, by: d.author_name, img: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`, link: 'https://www.youtube.com/watch?v=' + id, tall: /shorts\//.test(q) };
-  },
-  async free(q, b) {
-    const txt = h => String(h || '').replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/&[#\w]+;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90);
-    if (b === 'photo' || b === 'music') {
-      const d = await json(`https://api.openverse.org/v1/${b === 'photo' ? 'images' : 'audio'}/?q=${enc(q)}&license_type=commercial,modification&page_size=9`, 14000);
-      const items = d.results.filter(x => x.url).map(x => ({ title: txt(x.title) || 'Untitled', by: txt(x.creator) || 'Unknown', lic: (x.license === 'cc0' || x.license === 'pdm' ? x.license : 'cc ' + x.license).toUpperCase() + (x.license_version && x.license !== 'pdm' ? ' ' + x.license_version : ''), licUrl: x.license_url, page: x.foreign_landing_url, file: x.url, img: x.thumbnail || '', type: (x.filetype || '').toUpperCase(), sec: x.duration ? Math.round(x.duration / 1000) : 0 }));
-      if (!items.length) throw bad('Nothing free was found for that. Try a simpler English word.'); return { kind: b, q, items };
-    }
-    const d = await json(`https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=14&gsrsearch=${enc(q + ' filetype:video')}&prop=imageinfo&iiprop=url|extmetadata|size|mime&iiurlwidth=640`, 14000);
-    const items = Object.values(d.query?.pages || {}).sort((a, c) => a.index - c.index).map(x => { const i = x.imageinfo?.[0], m = i?.extmetadata || {}; return i && { title: x.title.replace(/^File:/, '').replace(/\.\w+$/, '').replace(/_/g, ' ').slice(0, 90), by: txt(m.Artist?.value) || 'Unknown', lic: txt(m.LicenseShortName?.value), licUrl: m.LicenseUrl?.value || '', page: i.descriptionurl, file: i.url, img: i.thumburl || '', type: (i.mime || '').split('/').pop().toUpperCase(), sec: Math.round(i.duration || 0), mb: +(i.size / 1048576).toFixed(1) }; }).filter(x => x && x.lic && x.file).slice(0, 9);
-    if (!items.length) throw bad('No free video was found for that. Try a simpler English word.'); return { kind: 'video', q, items };
   },
   async speed(q) {
     const u = site(q), key = process.env.PAGESPEED_API_KEY;
