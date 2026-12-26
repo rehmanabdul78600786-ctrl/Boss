@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Koyla: charcoal shawarma</title>
+<meta name="description" content="Koyla carves chicken shawarma off a charcoal spit, wraps it in saj bread and sends it out hot. See the menu and order on WhatsApp.">
+<meta name="theme-color" content="#070403">
+<meta property="og:title" content="Koyla: charcoal shawarma"><meta property="og:description" content="Straight off the coals. See the menu and order on WhatsApp."><meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff6a1c' fill-rule='evenodd' d='M18 1c-1 6 9 10 9 19a11 11 0 0 1-22 0C5 13 15 10 18 1zm-1 14c-1 4-5 5-5 9a4.500 4.500 0 0 0 9 0c0-4-3-5-4-9z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+<header class="top">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M18 1c-1 6 9 10 9 19a11 11 0 0 1-22 0C5 13 15 10 18 1zm-1 14c-1 4-5 5-5 9a4.500 4.500 0 0 0 9 0c0-4-3-5-4-9z"/></svg>Koyla</a>
+  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#fire">The fire</a><a href="#visit">Visit</a></nav>
+  <button class="bag" type="button" data-cart aria-label="Open your order, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg><b hidden>0</b></button>
+  <button class="btn fill small" type="button" data-order>Order now</button>
+</header>
+
+<main id="top">
+<section class="track" aria-label="Koyla">
+  <div class="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="hero">
+      <p class="pill"><i></i><span id="open">Open noon to 1 am</span></p>
+      <h1>Straight off<br>the <em>coals.</em></h1>
+      <p class="sub">Chicken carved from a charcoal spit, garlic toum and hand-cut fries, rolled in blistered saj bread.</p>
+      <div class="acts"><button class="btn fill" type="button" data-order>Order now</button><a class="btn line" href="#menu">See the menu</a></div>
+      <img class="flat" src="img/wrap.webp" width="1100" height="1672" alt="A charcoal chicken shawarma wrap with fries, lettuce and garlic sauce">
+    </div>
+    <ul class="chips" aria-label="What goes in"><li>Charcoal chicken</li><li>Whipped garlic toum</li><li>Hand-cut fries</li></ul>
+    <div class="picks" id="picks">
+      <h2>Start with <em>these.</em></h2>
+      <div class="row">
+        <article><img class="flat" src="img/wrap.webp" width="1100" height="1672" loading="lazy" alt=""><h3>Koyla Classic</h3><p>Chicken, toum, fries inside</p><strong>Rs 650</strong><button class="add" type="button" data-add="classic" aria-label="Add Koyla Classic"></button></article>
+        <article><img class="flat" src="img/fries.webp" width="900" height="1170" loading="lazy" alt=""><h3>Hand-cut Fries</h3><p>Fried twice, chilli salt</p><strong>Rs 350</strong><button class="add" type="button" data-add="fries" aria-label="Add Hand-cut Fries"></button></article>
+        <article><img class="flat" src="img/box.webp" width="1400" height="1288" loading="lazy" alt=""><h3>Loaded Box</h3><p>Shawarma, fries, salad, toum</p><strong>Rs 990</strong><button class="add" type="button" data-add="box" aria-label="Add Loaded Box"></button></article>
+      </div>
+    </div>
+    <p class="cue" aria-hidden="true">Scroll<span></span></p>
+  </div>
+</section>
+
+<section class="fire" id="fire" aria-labelledby="fh">
+  <div class="pin">
+    <div class="glow" aria-hidden="true"></div>
+    <canvas id="spit" width="560" height="840" role="img" aria-label="A tall charcoal spit of marinated chicken, turning"></canvas>
+    <div class="steps">
+      <h2 id="fh">Nothing leaves the fire <em>early.</em></h2>
+      <ol>
+        <li><h3>Soak</h3><p>Thigh meat sits overnight in yoghurt, lemon, garlic, cumin and smoked paprika.</p></li>
+        <li><h3>Stack</h3><p>Each piece goes on the spit by hand, fat side out, so it bastes the piece below.</p></li>
+        <li><h3>Turn</h3><p>Slow, right beside live charcoal, until the outside chars and the inside stays wet.</p></li>
+        <li><h3>Carve</h3><p>Shaved when you order. It goes from the blade to the bread in under a minute.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="mh">
+  <div class="board">
+    <div class="show" aria-hidden="true"><div class="halo"></div></div>
+    <div class="col"><h2 id="mh">The <em>menu</em></h2>
+    <ul id="list"><li data-k="classic"><img src="img/wrap.webp" width="1100" height="1672" loading="lazy" alt=""><div><h3>Koyla Classic</h3><p>Charcoal chicken, toum, pickled onion and fries rolled in saj bread.</p></div><strong>Rs 650</strong></li><li data-k="mirch"><img src="img/spicy.webp" width="900" height="1368" loading="lazy" alt=""><div><h3>Mirch Wrap</h3><p>The Classic with charred red chilli sauce in place of toum. Hot.</p></div><strong>Rs 690</strong></li><li data-k="box"><img src="img/box.webp" width="1400" height="1288" loading="lazy" alt=""><div><h3>Loaded Box</h3><p>Chicken over fries with salad, pickled onion and a pot of toum.</p></div><strong>Rs 990</strong></li><li data-k="plate"><img src="img/plate.webp" width="1400" height="980" loading="lazy" alt=""><div><h3>Charcoal Plate</h3><p>A double portion straight from the spit, for two to share.</p></div><strong>Rs 1,250</strong></li><li data-k="fries"><img src="img/fries.webp" width="900" height="1170" loading="lazy" alt=""><div><h3>Hand-cut Fries</h3><p>Fried twice, tossed in chilli salt while they are still loud.</p></div><strong>Rs 350</strong></li><li data-k="toum"><img src="img/toum.webp" width="800" height="640" loading="lazy" alt=""><div><h3>Pot of Toum</h3><p>Garlic, lemon and oil, whipped white. You will want two.</p></div><strong>Rs 120</strong></li></ul></div>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="vh">
+  <div class="vin">
+    <h2 id="vh">Come while it's <em>turning.</em></h2>
+    <dl>
+      <div><dt>Hours</dt><dd>Every day, 12 noon to 1 am</dd></div>
+      <div><dt>Where</dt><dd>12 Bhimber Road, Gujrat</dd></div>
+      <div><dt>Delivery</dt><dd>Inside the city, until 12.30 am</dd></div>
+    </dl>
+    <div class="acts"><button class="btn fill" type="button" data-order>Order on WhatsApp</button></div>
+  </div>
+  <img src="img/plate.webp" width="1400" height="980" loading="lazy" alt="A black plate piled with charred shawarma, tomato, pink pickled onion and a pot of toum">
+</section>
+</main>
+
+<footer><p class="word" aria-hidden="true">Koyla</p><div><p>Website by <b>Abdul Rehman, BOSS</b></p><p>Koyla is a demo restaurant. Its address, hours and prices are samples, and the food is a 3D render.</p></div></footer>
+
+<dialog id="cart" aria-labelledby="ct"><form method="dialog" id="cf">
+  <header><h2 id="ct">Your order</h2><button class="x" type="submit" formnovalidate aria-label="Close">×</button></header>
+  <div id="lines"></div>
+  <div id="who"><fieldset><legend>How do you want it?</legend><label><input type="radio" name="how" value="Pick up" checked><span>Pick up</span></label><label><input type="radio" name="how" value="Delivery"><span>Delivery</span></label></fieldset>
+  <label class="f" for="nm">Your name</label><input id="nm" autocomplete="name" maxlength="40"><p class="err" id="ne" hidden>Add your name so the kitchen can call it out.</p>
+  <div id="adw" hidden><label class="f" for="ad">Delivery address</label><input id="ad" autocomplete="street-address" maxlength="120"><p class="err" id="ae" hidden>Add the address we should bring it to.</p></div></div>
+  <div class="sum"><span>Total</span><strong id="tot"></strong></div>
+  <a class="btn fill wide" id="send" href="https://wa.me/923076411099" target="_blank" rel="noopener">Send on WhatsApp</a>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script src="lib/gsap.min.js" defer></script><script src="lib/ScrollTrigger.min.js" defer></script><script src="lib/lenis.min.js" defer></script><script src="lib/three.min.js" defer></script>
+<script src="app.js" defer></script><script src="film.js" defer></script>
+</body>
+</html>
