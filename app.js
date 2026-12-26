@@ -70,7 +70,7 @@ const SETS = window.FILM, FAIL = () => { document.documentElement.classList.remo
 /* frames ship as sheets of 8; sheets stay compressed and only those near the playhead are decoded */
 class Reel {
   constructor(name) { Object.assign(this, SETS[name]); this.name = name; this.blob = []; this.bmp = new Map(); this.busy = new Set(); this.dead = false; this.at = 0; }
-  async get(s) { if (this.blob[s]) return; const r = await fetch(`film/${this.name}-${String(s).padStart(2, '0')}.webp`); if (!r.ok) throw Error(r.status); this.blob[s] = await r.blob(); }
+  async get(s) { if (this.blob[s]) return; const r = await fetch(`film/${this.name}-${SETS.v}-${String(s).padStart(2, '0')}.webp`); if (!r.ok) throw Error(r.status); this.blob[s] = await r.blob(); }
   async load() {
     const q = Array.from({ length: this.n }, (_, i) => i);
     const work = async () => { while (q.length && !this.dead) { const s = q.shift(); for (let k = 0; k < 3; k++) try { await this.get(s); break; } catch (e) { await new Promise(r => setTimeout(r, 800)); } } };
