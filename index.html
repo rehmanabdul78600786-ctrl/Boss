@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BOSS Orderly: restaurant website and QR ordering</title>
+<meta name="claude:search" content="A cinematic restaurant website and software demo. Scrolling flies a camera past a 3D burger, through a swirl of melted cheese and on to three dishes that can be added to a cart. Below, a guest phone, a kitchen screen and a manager screen work together on a sample order. Also known as a QR table ordering system or restaurant POS demo.">
+<meta name="description" content="A cinematic restaurant website with QR table ordering, a kitchen screen and a manager dashboard behind it. Software by Abdul Rehman, BOSS.">
+<meta name="theme-color" content="#0b0705">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff6a1c' d='M17 2c1 6 8 9 8 17a9 9 0 0 1-18 0c0-4 2-6 4-9 1 2 2 3 3 3 2-3 1-7 3-11z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#live">Skip the film</a>
+<header class="top">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17 2c1 6 8 9 8 17a9 9 0 0 1-18 0c0-4 2-6 4-9 1 2 2 3 3 3 2-3 1-7 3-11z"/></svg><span data-name>Spice Garden</span></a>
+  <nav aria-label="Main"><a href="#picks" data-picks>Menu</a><a href="#live">Live order</a><a href="#software">Software</a><a href="#yours">Your name</a></nav>
+  <button class="bag" type="button" data-cart aria-label="Open cart, 0 items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg><b hidden>0</b></button>
+  <button class="btn fill small" type="button" data-order>Order now</button>
+</header>
+
+<main id="top">
+<section class="track" aria-label="The food">
+  <div class="stage">
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div class="hero">
+      <p class="pill"><i></i>Kitchen open, table 7</p>
+      <h1>Stacked<br>over <em>flame.</em></h1>
+      <p class="sub">Double-patty burgers, hand-cut fries and a slow pour of melted cheddar. Order from your table.</p>
+      <div class="acts"><button class="btn fill" type="button" data-order>Order now</button><a class="btn line" href="#picks" data-picks>View menu</a></div>
+    </div>
+    <ul class="chips" aria-label="What goes in">
+      <li>Melted cheddar</li><li>Hand-cut fries</li><li>Smoked patty</li>
+    </ul>
+    <div class="picks" id="picks">
+      <h2>Take your <em>pick.</em></h2>
+      <div class="row">
+        <article data-u=".192"><h3>Double Flame Burger</h3><p>Two patties, cheddar, tomato</p><strong>₹149</strong><button class="add" type="button" data-add="burger" aria-label="Add Double Flame Burger to cart"></button></article>
+        <article data-u=".5"><h3>Hand-cut Fries</h3><p>Fried twice, chilli salt</p><strong>₹119</strong><button class="add" type="button" data-add="fries" aria-label="Add Hand-cut Fries to cart"></button></article>
+        <article data-u=".815"><h3>Loaded Box</h3><p>Crisp chicken, fries, garlic dip</p><strong>₹249</strong><button class="add" type="button" data-add="box" aria-label="Add Loaded Box to cart"></button></article>
+      </div>
+    </div>
+    <p class="cue" aria-hidden="true">Scroll<span></span></p>
+  </div>
+</section>
+
+<section class="live" id="live">
+  <div class="wrap">
+    <h2>Send an order. <em>Watch it land.</em></h2>
+    <p class="lead">This is what the software does all evening. Place an order on the guest's phone, then work it through the kitchen and the till. The three screens below are connected.</p>
+    <div class="floor">
+      <section class="scr guest" aria-label="Guest phone"><header><b data-name>Spice Garden</b><span>Table 7</span></header><div id="g"></div></section>
+      <section class="scr kitchen" aria-label="Kitchen screen"><header><b>Kitchen</b><span id="kc"></span></header><div id="k"></div></section>
+      <section class="scr manager" aria-label="Manager screen"><header><b>Manager</b><span id="mt"></span></header><div id="m"></div></section>
+    </div>
+    <p class="note" id="say" role="status">A demo that runs in your browser. No real order is sent and no money moves.</p>
+  </div>
+</section>
+
+<section class="soft" id="software">
+  <div class="wrap">
+    <h2>The software <em>behind the food.</em></h2>
+    <p class="lead">Screens from the working system. It runs on a laptop in the restaurant or on a server online.</p>
+    <div class="shots">
+      <figure class="big"><img src="img/resto_manager.webp" width="1366" height="900" loading="lazy" alt="Manager dashboard with open tables, a bill and payment buttons"><figcaption><b>Manager</b> Every table, its bill and its payment, on one screen.</figcaption></figure>
+      <figure class="ph"><img src="img/resto_table_mob.webp" width="390" height="840" loading="lazy" alt="Guest menu on a phone"><figcaption><b>Guest</b> Scan the QR code on the table. No app to install.</figcaption></figure>
+      <figure class="big"><img src="img/resto_kitchen.webp" width="1366" height="900" loading="lazy" alt="Kitchen screen with new, cooking and ready columns"><figcaption><b>Kitchen</b> New, cooking, ready. One tap moves an order on.</figcaption></figure>
+    </div>
+    <dl class="also">
+      <div><dt>Call waiter</dt><dd>The guest taps once and staff see the table number.</dd></div>
+      <div><dt>Takeaway and delivery</dt><dd>Orders from home, with a tracking page.</dd></div>
+      <div><dt>UPI, cash or card</dt><dd>Staff confirm each payment. The system never touches the bank.</dd></div>
+      <div><dt>Google Sheets and WhatsApp</dt><dd>Orders saved to a sheet through n8n. Offers go only to guests who agreed.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="yours" id="yours">
+  <div class="wrap">
+    <h2>Put your restaurant's <em>name on it.</em></h2>
+    <p class="lead">Type a name and it changes everywhere on this page. In the software it is one line in the settings.</p>
+    <label for="nm">Your restaurant's name</label>
+    <input id="nm" maxlength="22" placeholder="Spice Garden" autocomplete="organization">
+    <div class="acts"><a class="btn fill" id="wa" href="https://wa.me/923076411099" target="_blank" rel="noopener">Ask for it on WhatsApp</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><p><b>BOSS Orderly</b> Software by Abdul Rehman, BOSS.</p><p>Spice Garden is a demo restaurant. The food is a 3D render and its prices are samples.</p></div></footer>
+
+<dialog id="cart" aria-labelledby="ct"><form method="dialog"><header><h2 id="ct">Your order</h2><button class="x" aria-label="Close cart">×</button></header><div id="lines"></div><div class="sum"><span>Total</span><strong id="tot"></strong></div><button class="btn fill wide" id="place" type="button">Place order</button></form></dialog>
+<div id="toast" role="status"></div>
+<script src="lib/gsap.min.js" defer></script><script src="lib/ScrollTrigger.min.js" defer></script><script src="lib/lenis.min.js" defer></script><script src="lib/three.min.js" defer></script>
+<script src="film.js" defer></script><script src="app.js" defer></script>
+<script type="module">const h=self.claude?.hot,e=document.getElementById('nm');h?.snapshot(()=>({nm:e.value}));h?.ready(d=>{if(d?.nm&&!e.value){e.value=d.nm;e.dispatchEvent(new Event('input',{bubbles:true}))}})</script>
+</body>
+</html>
